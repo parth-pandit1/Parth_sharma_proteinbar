@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SITE, formatINR } from '../config/site';
 import { FLAVOURS, THEME } from '../data/flavours';
-import { useStore } from '../store/useStore';
+import { scheduleDrawerOpen, useStore } from '../store/useStore';
 import { flyPackToBasket } from '../utils/flyToBasket';
 import { CheckIcon, CloseIcon } from './Icons';
 
@@ -121,6 +121,7 @@ export function RangeSection() {
     }
 
     commitBuilderToCart();
+    scheduleDrawerOpen(960);
 
     Promise.all(animations).finally(() => {
       // Wait 1.8s in "Added to cart" mint state then reset

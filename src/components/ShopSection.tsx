@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLAVOURS, THEME } from '../data/flavours';
-import { useStore } from '../store/useStore';
+import { scheduleDrawerOpen, useStore } from '../store/useStore';
 import { flyPackToBasket } from '../utils/flyToBasket';
 import { PlusIcon } from './Icons';
 
@@ -104,9 +104,9 @@ export function ShopSection() {
     setTimeout(() => ripple.remove(), 450);
 
     const imgEl = packImgRefs.current[idx];
-    flyPackToBasket(imgEl, flavour.image, flavour.tint, { duration: 0.7 }).then(() => {
-      addSingleToBasket(flavourId);
-    });
+    addSingleToBasket(flavourId);
+    flyPackToBasket(imgEl, flavour.image, flavour.tint, { duration: 0.7 });
+    scheduleDrawerOpen(720);
   };
 
   // Drag-to-scroll on horizontal row

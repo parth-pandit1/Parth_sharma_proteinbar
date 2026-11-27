@@ -8,6 +8,7 @@ import { ShopSection } from './components/ShopSection';
 import { RangeSection } from './components/RangeSection';
 import { Basket } from './components/Basket';
 import { ProductDetailsDrawer } from './components/ProductDetailsDrawer';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { useScrollSections } from './hooks/useScrollSections';
 import { disposePackTextures } from './utils/textureCache';
 import { scrollState } from './store/scrollState';
@@ -40,6 +41,7 @@ export default function App() {
       </main>
       <Basket />
       <ProductDetailsDrawer />
+      <WhatsAppFloat />
     </div>
   );
 }

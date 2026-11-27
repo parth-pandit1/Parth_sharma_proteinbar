@@ -1,3 +1,12 @@
+/**
+ * Single source of truth for STRIDE business details, WhatsApp ordering number,
+ * product pricing, bundle settings, and client-side discount codes.
+ *
+ * - WhatsApp number: set VITE_WHATSAPP_NUMBER in .env (digits + country code,
+ *   e.g. 919876543210), or edit the fallback string below.
+ * - Single bar price: edit `SITE.product.mrpPerBag`.
+ * - 3-Pack bundle size, price & saving: edit `SITE.bundle`.
+ */
 const rawWhatsAppNumber = (import.meta.env?.VITE_WHATSAPP_NUMBER as string | undefined) ?? '';
 const sanitizedWhatsAppNumber = rawWhatsAppNumber.replace(/\D/g, '') || '919876543210';
 
