@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { SITE, formatINR } from '../config/site';
 import { FLAVOURS } from '../data/flavours';
 import { useStore } from '../store/useStore';
 import { CloseIcon } from './Icons';
@@ -14,11 +15,13 @@ export function Basket() {
   const setWaitlistOpen = useStore((s) => s.setWaitlistOpen);
   const removeBasketItem = useStore((s) => s.removeBasketItem);
   const clearBasket = useStore((s) => s.clearBasket);
+  const openProductDetails = useStore((s) => s.openProductDetails);
 
   const [email, setEmail] = useState('');
   const [joined, setJoined] = useState(false);
 
   const subtotal = basket.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const regularBundleTotal = SITE.product.mrpPerBag * SITE.bundle.size;
 
   return (
     <>
@@ -85,8 +88,17 @@ export function Basket() {
                               {item.subtitle}
                             </p>
                             <p className="font-mono-cap text-xs text-[#9AB8B2] mt-1">
-                              Qty {item.quantity} · ${(item.price * item.quantity).toFixed(2)}
+                              Qty {item.quantity} · {formatINR(item.price * item.quantity)}
                             </p>
+                            {primaryFlavour && (
+                              <button
+                                type="button"
+                                onClick={() => openProductDetails(primaryFlavour.id)}
+                                className="mt-1 font-mono-cap text-[10px] underline underline-offset-2 text-white/65 hover:text-white cursor-pointer"
+                              >
+                                Nutrition &amp; ingredients
+                              </button>
+                            )}
                           </div>
                           <button
                             type="button"
@@ -107,7 +119,7 @@ export function Basket() {
                 <div className="pt-5 border-t border-white/10 space-y-3">
                   <div className="flex items-center justify-between font-mono-cap text-sm">
                     <span className="text-white/65">SUBTOTAL</span>
-                    <span className="text-white font-bold">${subtotal.toFixed(2)}</span>
+                    <span className="text-white font-bold">{formatINR(subtotal)}</span>
                   </div>
                   <button
                     type="button"
@@ -117,7 +129,7 @@ export function Basket() {
                     }}
                     className="w-full h-11 rounded-full bg-[#9AB8B2] text-[#090A0F] font-bold text-sm hover:brightness-105 transition cursor-pointer"
                   >
-                    Checkout · ${subtotal.toFixed(2)}
+                    Checkout · {formatINR(subtotal)}
                   </button>
                 </div>
               )}
@@ -154,9 +166,12 @@ export function Basket() {
               <p className="font-mono-cap text-[11px] uppercase tracking-widest text-[#9AB8B2]">
                 BUNDLE OFFER
               </p>
-              <h3 className="font-display text-2xl mt-2">SAVE $1.49 ON ANY 3 PACK</h3>
+              <h3 className="font-display text-2xl mt-2">
+                SAVE {formatINR(SITE.bundle.saving)} ON ANY {SITE.bundle.size} PACK
+              </h3>
               <p className="font-mono-cap text-xs text-white/70 mt-3 leading-relaxed">
-                Mix and match any three STRIDE plant protein bars for $7.48 instead of $8.97.
+                Mix and match any three {SITE.brandName} plant protein bars for{' '}
+                {formatINR(SITE.bundle.price)} instead of {formatINR(regularBundleTotal)}.
               </p>
               <button
                 type="button"

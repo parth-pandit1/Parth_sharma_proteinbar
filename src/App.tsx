@@ -7,6 +7,7 @@ import { InsideSection } from './components/InsideSection';
 import { ShopSection } from './components/ShopSection';
 import { RangeSection } from './components/RangeSection';
 import { Basket } from './components/Basket';
+import { ProductDetailsDrawer } from './components/ProductDetailsDrawer';
 import { useScrollSections } from './hooks/useScrollSections';
 import { disposePackTextures } from './utils/textureCache';
 import { scrollState } from './store/scrollState';
@@ -38,6 +39,7 @@ export default function App() {
         <RangeSection />
       </main>
       <Basket />
+      <ProductDetailsDrawer />
     </div>
   );
 }

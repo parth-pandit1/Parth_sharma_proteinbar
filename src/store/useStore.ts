@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { SITE } from '../config/site';
 import { FLAVOURS } from '../data/flavours';
 
 export type SectionId = 'flavors' | 'inside' | 'shop' | 'range';
@@ -26,6 +27,7 @@ interface AppState {
   basketOpen: boolean;
   promoOpen: boolean;
   waitlistOpen: boolean;
+  productDetailsFlavourId: string | null;
   builderSlots: (string | null)[];
   builderLatestPickId: string | null;
   builderStatus: 'idle' | 'added';
@@ -47,6 +49,8 @@ interface AppState {
   setBasketOpen: (open: boolean) => void;
   setPromoOpen: (open: boolean) => void;
   setWaitlistOpen: (open: boolean) => void;
+  openProductDetails: (flavourId: string) => void;
+  closeProductDetails: () => void;
 
   pickBuilderFlavour: (flavourId: string) => void;
   removeBuilderSlot: (slotIndex: number) => void;
@@ -68,6 +72,7 @@ export const useStore = create<AppState>((set, get) => ({
   basketOpen: false,
   promoOpen: false,
   waitlistOpen: false,
+  productDetailsFlavourId: null,
   builderSlots: [null, null, null],
   builderLatestPickId: null,
   builderStatus: 'idle',
@@ -115,8 +120,8 @@ export const useStore = create<AppState>((set, get) => ({
             {
               id: `single-${flavourId}`,
               title: flavour.name,
-              subtitle: 'Single Bar · 50g',
-              price: 2.99,
+              subtitle: `Single Bar · ${SITE.product.netWeight}`,
+              price: SITE.product.mrpPerBag,
               quantity: 1,
               flavourIds: [flavourId],
             },
@@ -144,9 +149,9 @@ export const useStore = create<AppState>((set, get) => ({
             ...s.basket,
             {
               id,
-              title: '3-PACK BUNDLE',
+              title: `${SITE.bundle.size}-PACK BUNDLE`,
               subtitle: names,
-              price: 7.48,
+              price: SITE.bundle.price,
               quantity: 1,
               flavourIds,
             },
@@ -167,6 +172,8 @@ export const useStore = create<AppState>((set, get) => ({
   setBasketOpen: (basketOpen) => set({ basketOpen }),
   setPromoOpen: (promoOpen) => set({ promoOpen }),
   setWaitlistOpen: (waitlistOpen) => set({ waitlistOpen }),
+  openProductDetails: (flavourId) => set({ productDetailsFlavourId: flavourId }),
+  closeProductDetails: () => set({ productDetailsFlavourId: null }),
 
   pickBuilderFlavour: (flavourId) =>
     set((s) => {

@@ -41,7 +41,6 @@ const AUTOPLAY_MS = 3200;
 
 export function HeroSection() {
   const activeFlavourIndex = useStore((s) => s.activeFlavourIndex);
-  const prevFlavourIndex = useStore((s) => s.prevFlavourIndex);
   const flavourTransitionId = useStore((s) => s.flavourTransitionId);
   const autoplay = useStore((s) => s.autoplay);
   const loaderDone = useStore((s) => s.loaderDone);
@@ -51,10 +50,8 @@ export function HeroSection() {
   const toggleAutoplay = useStore((s) => s.toggleAutoplay);
 
   const current = FLAVOURS[activeFlavourIndex] ?? FLAVOURS[1];
-  const prev = FLAVOURS[prevFlavourIndex] ?? current;
 
   const [settledColor, setSettledColor] = useState(current.color);
-  const [wipeColor, setWipeColor] = useState<string | null>(null);
   const [displayIndex, setDisplayIndex] = useState(activeFlavourIndex);
   const [autoplayProgress, setAutoplayProgress] = useState(0);
   const [cursorInfo, setCursorInfo] = useState<{
@@ -70,6 +67,7 @@ export function HeroSection() {
   });
 
   const wipeRef = useRef<HTMLDivElement>(null);
+  const prevTransitionIdRef = useRef(0);
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const indexContainerRef = useRef<HTMLDivElement>(null);
   const cutoutRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -84,21 +82,21 @@ export function HeroSection() {
 
   // Feathered radial circle expansion on flavour change (matches f_081.png)
   useEffect(() => {
-    if (flavourTransitionId === 0) {
-      setSettledColor(current.color);
-      setDisplayIndex(activeFlavourIndex);
+    if (flavourTransitionId === 0 || flavourTransitionId === prevTransitionIdRef.current) {
       return;
     }
+    prevTransitionIdRef.current = flavourTransitionId;
 
-    setSettledColor(prev.color);
-    setWipeColor(current.color);
+    const targetColor = current.color;
+    const targetIdx = activeFlavourIndex;
 
     if (wipeRef.current) {
       gsap.killTweensOf(wipeRef.current);
       if (reducedMotion) {
-        setSettledColor(current.color);
-        setWipeColor(null);
+        gsap.set(wipeRef.current, { opacity: 0 });
+        requestAnimationFrame(() => setSettledColor(targetColor));
       } else {
+        wipeRef.current.style.background = `radial-gradient(circle, ${targetColor} 0%, ${targetColor} 68%, transparent 100%)`;
         gsap.fromTo(
           wipeRef.current,
           { scale: 0.05, opacity: 0.95 },
@@ -108,9 +106,9 @@ export function HeroSection() {
             duration: 0.9,
             ease: 'power3.inOut',
             onComplete: () => {
-              const latest = FLAVOURS[useStore.getState().activeFlavourIndex] ?? current;
-              setSettledColor(latest.color);
-              setWipeColor(null);
+              const latest = FLAVOURS[useStore.getState().activeFlavourIndex];
+              setSettledColor(latest?.color ?? targetColor);
+              if (wipeRef.current) gsap.set(wipeRef.current, { opacity: 0 });
             },
           }
         );
@@ -118,7 +116,7 @@ export function HeroSection() {
     }
 
     if (reducedMotion) {
-      setDisplayIndex(activeFlavourIndex);
+      requestAnimationFrame(() => setDisplayIndex(targetIdx));
       return;
     }
 
@@ -147,7 +145,7 @@ export function HeroSection() {
         },
       });
     } else {
-      setDisplayIndex(activeFlavourIndex);
+      requestAnimationFrame(() => setDisplayIndex(targetIdx));
     }
 
     if (idxEl) {
@@ -171,7 +169,7 @@ export function HeroSection() {
         },
       });
     }
-  }, [flavourTransitionId]);
+  }, [flavourTransitionId, current.color, activeFlavourIndex, reducedMotion]);
 
   // Entrance title reveal once loader finishes
   useEffect(() => {
@@ -218,10 +216,7 @@ export function HeroSection() {
 
   // Autoplay 3.2s timer + circular progress indicator
   useEffect(() => {
-    if (!autoplay) {
-      setAutoplayProgress(0);
-      return;
-    }
+    if (!autoplay) return;
     let raf = 0;
     let cycleStart = performance.now();
     const loop = (now: number) => {
@@ -272,7 +267,7 @@ export function HeroSection() {
   const shownFlavour = FLAVOURS[displayIndex] ?? current;
   const ringRadius = 21;
   const ringCircumference = 2 * Math.PI * ringRadius;
-  const ringOffset = ringCircumference * (1 - autoplayProgress);
+  const ringOffset = ringCircumference * (1 - (autoplay ? autoplayProgress : 0));
 
   return (
     <section
@@ -289,16 +284,11 @@ export function HeroSection() {
       style={{ backgroundColor: settledColor }}
     >
       {/* Feathered Radial Expanding Circle Wipe Layer */}
-      {wipeColor && (
-        <div
-          ref={wipeRef}
-          className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[75vmax] h-[75vmax] rounded-full pointer-events-none will-change-transform"
-          style={{
-            zIndex: 1,
-            background: `radial-gradient(circle, ${wipeColor} 0%, ${wipeColor} 68%, transparent 100%)`,
-          }}
-        />
-      )}
+      <div
+        ref={wipeRef}
+        className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[75vmax] h-[75vmax] rounded-full pointer-events-none will-change-transform opacity-0"
+        style={{ zIndex: 1 }}
+      />
 
       {/* Concentric Ripple Rings centered behind the middle pack */}
       <div

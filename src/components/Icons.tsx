@@ -109,3 +109,31 @@ export function BoltIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function MuscleIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12.5 18.5c4.5 0 6.5-2.7 6.5-6.2 0-2.6-1.4-4.2-3.4-4.2-1.4 0-2.4.8-3 1.9-.6-1.2-1.7-2.6-1.7-4.5 0-1 .5-1.9 1.4-2.3-3.1.2-5.5 2.7-5.5 6.4 0 2.1.6 3.9 1.5 5.4" />
+      <path d="M7.5 18.5h5.5" />
+    </svg>
+  );
+}
+
+export function NoPreservativesIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M9 3h6" />
+      <path d="M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3" />
+      <path d="m4.5 4.5 15 15" />
+    </svg>
+  );
+}
+
+export function VegMarkIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-label="100% Vegetarian" {...props}>
+      <rect x="1.25" y="1.25" width="17.5" height="17.5" rx="2" stroke="#15803D" strokeWidth="1.8" fill="#FFFFFF" />
+      <circle cx="10" cy="10" r="4.8" fill="#15803D" />
+    </svg>
+  );
+}

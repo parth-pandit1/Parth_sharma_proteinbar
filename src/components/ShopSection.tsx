@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ShopSection() {
   const addSingleToBasket = useStore((s) => s.addSingleToBasket);
+  const openProductDetails = useStore((s) => s.openProductDetails);
 
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -204,13 +205,20 @@ export function ShopSection() {
               />
             </div>
 
-            {/* Bottom-Right + Add Button */}
-            <div className="w-full flex justify-end">
+            {/* Bottom Bar: Nutrition & ingredients link + Add button */}
+            <div className="w-full flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => openProductDetails(flavour.id)}
+                className="font-mono-cap text-[10px] underline underline-offset-4 text-[#1C1C1C]/80 hover:text-black transition-colors cursor-pointer text-left"
+              >
+                Nutrition &amp; ingredients
+              </button>
               <button
                 type="button"
                 aria-label={`Add ${flavour.name} bar to basket`}
                 onClick={(e) => handleAddCard(e, idx, flavour.id)}
-                className="relative overflow-hidden w-[36px] h-[36px] rounded-full bg-[#1C1C1C] text-white flex items-center justify-center shadow-md hover:bg-black hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
+                className="relative overflow-hidden w-[36px] h-[36px] rounded-full bg-[#1C1C1C] text-white flex items-center justify-center shrink-0 shadow-md hover:bg-black hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
               >
                 <PlusIcon className="w-4 h-4" />
               </button>

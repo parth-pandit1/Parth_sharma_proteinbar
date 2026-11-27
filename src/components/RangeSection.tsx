@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BUNDLE_3PACK_PRICE, BUNDLE_SAVINGS, FLAVOURS, THEME } from '../data/flavours';
+import { SITE, formatINR } from '../config/site';
+import { FLAVOURS, THEME } from '../data/flavours';
 import { useStore } from '../store/useStore';
 import { flyPackToBasket } from '../utils/flyToBasket';
 import { CheckIcon, CloseIcon } from './Icons';
@@ -149,14 +150,14 @@ export function RangeSection() {
             <span className="block overflow-hidden">
               <span className="range-head-line flex items-center flex-wrap will-change-transform">
                 <span className="inline-flex items-center justify-center bg-white text-[#090A0F] rounded-[9px] px-[0.26em] py-[0.02em] mr-[0.22em] leading-[0.95]">
-                  3
+                  {SITE.bundle.size}
                 </span>
                 <span>PACK &amp;</span>
               </span>
             </span>
             <span className="block overflow-hidden">
               <span className="range-head-line block will-change-transform">
-                SAVE ${BUNDLE_SAVINGS.toFixed(2)}
+                SAVE {formatINR(SITE.bundle.saving)}
               </span>
             </span>
           </h2>
@@ -246,10 +247,10 @@ export function RangeSection() {
                 ? 'Added to cart'
                 : isComplete
                 ? 'Add to cart'
-                : `Pick ${3 - filledCount} more`}
+                : `Pick ${SITE.bundle.size - filledCount} more`}
             </span>
             <span className="font-mono-cap font-normal text-[12px] opacity-75">
-              ${BUNDLE_3PACK_PRICE.toFixed(2)}
+              {formatINR(SITE.bundle.price)}
             </span>
           </button>
         </div>
